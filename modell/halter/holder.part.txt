@@ -1,0 +1,87 @@
+partdown 2
+part "Klopapierhalter" {
+  material "PETG"
+  color "#d9775f"
+  made by print(walls: 5, infill: 25)
+  or made by print(walls: 5, infill: 25), material "ASA" (density: 0.00107 g/mm3)
+
+  param bar_d: length = 22.3 in 16..32 "Stabdurchmesser"
+  // Measured on the radiator: center to center
+  param pitch: length = 44 in 34..70 "Stababstand Mitte zu Mitte"
+  param roll_d: length = 120 in 100..140 "Platz für Rollen bis Durchmesser"
+  param roll_w: length = 104 in 95..125 "Platz für Rollenbreite"
+  param hook_w: length = 42 in 30..60 "Breite des oberen Hakens"
+  param clip_w: length = 22 in 15..30 "Breite des unteren Clips"
+  param hook_t: length = 5 in 4..7 "Wandstärke oberer Haken"
+  param clip_t: length = 3 in 2.4..4 "Wandstärke unterer Clip"
+  param arm_t: length = 20 in 10..22 "Dicke des Arms"
+  param core_d: length = 32 in 28..33 "Durchmesser Rollenaufnahme"
+  param hook_play: length = 0.3 in 0.1..0.6 "Spiel oberer Haken je Seite"
+  param clip_play: length = 0.15 in 0..0.4 "Spiel unterer Clip je Seite"
+
+  let hook_r = bar_d / 2 + hook_play
+  let clip_r = bar_d / 2 + clip_play
+  let back = -hook_r - hook_t
+  let axle_y = back - 8 - roll_d / 2
+  let axle_z = -10
+  let axle_r = core_d / 2
+  let full_w = arm_t + roll_w + 14
+
+  // Hooks over the upper bar and carries the load
+  sketch hook_plan on yz {
+    ring = circle(r: hook_r + hook_t)
+    spine = rect(hook_t, pitch, center: [back + hook_t / 2, -pitch / 2])
+    bar_room = circle(r: hook_r)
+    open_below = rect(60, 60, center: [30, 3 - 30]) + rect(hook_r + 1, 60, center: [(1 - hook_r) / 2, -30])
+    outline = round(ring + spine - bar_room - open_below, 1.4)
+  }
+  hook = extrude(hook_plan, hook_w)
+
+  // Slims the back plate toward the narrow clip
+  sketch slim_plan on xz {
+    outline = path([clip_w, -pitch - 40], line([hook_w + 5, -pitch - 40]), line([hook_w + 5, -13]), line([hook_w, -13]), spline([[hook_w - 4, -20], [clip_w + 4, -pitch + 8], [clip_w, -pitch]], smooth: end))
+  }
+  slim = cut(slim_plan)
+
+  // Snaps onto the lower bar and stops the holder from swinging out
+  sketch clip_plan on yz {
+    ring = circle(r: clip_r + clip_t, center: [0, -pitch])
+    pad = rect(hook_t + 3, 14, center: [back + (hook_t + 3) / 2, -pitch + 4])
+    bar_room = circle(r: clip_r, center: [0, -pitch])
+    mouth = rect(40, 60, center: [20 + clip_r * 0.34, -pitch])
+    outline = round(ring + pad - bar_room - mouth, 1.2)
+  }
+  clip = extrude(clip_plan, clip_w)
+
+  // Carries the roll clear of the bars
+  sketch arm_plan on yz {
+    outline = path([back + 2, 6], spline([[back - 16, 0], [axle_y + 30, 3], [axle_y, axle_z + axle_r + 4]], smooth: end), arc([axle_y, axle_z - axle_r - 4], center: [axle_y, axle_z], way: ccw), spline([[axle_y + 30, axle_z - 17], [back - 14, -pitch + 9], [back + 2, -pitch + 1]]))
+  }
+  arm = extrude(arm_plan, arm_t)
+
+  // The roll turns on this; it prints standing up
+  sketch axle_plan on yz { outline = circle(r: axle_r, center: [axle_y, axle_z]) }
+  axle = extrude(axle_plan, full_w)
+
+  // Low bead that keeps the roll on
+  sketch bead_plan on xy(axle_z) {
+    outline = polygon([[full_w - 9, axle_y - axle_r + 1], [full_w - 5.5, axle_y - axle_r - 2.5], [full_w - 3, axle_y - axle_r - 2.5], [full_w, axle_y - axle_r + 0.5], [full_w, axle_y - axle_r + 3], [full_w - 9, axle_y - axle_r + 3]], corner: 0.4)
+  }
+  bead = revolve(bead_plan, axis: x, at: axle_y)
+
+  // Hollow toward the free end saves plastic; the root stays thick because all the load passes there
+  sketch bore_root on yz(arm_t + 14) { outline = circle(r: axle_r - 7, center: [axle_y, axle_z]) }
+  sketch bore_end on yz(full_w) { outline = circle(r: axle_r - 3, center: [axle_y, axle_z]) }
+  bore = cut(loft: [bore_root, bore_end])
+
+  // Spreads the load where the axle leaves the arm
+  root = fillet(edges(arm.end, axle.sides, concave), 8)
+
+  // Spreads the load where the arm meets the hook plate
+  shoulder = fillet(edges(arm.end, hook.sides, concave), 12)
+
+  frame upper_bar = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame lower_bar = place(origin: [0, 0, -pitch], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll_seat = place(origin: [arm_t + 8 + 0.3, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(arm.start, at: [axle_y, axle_z])
+}

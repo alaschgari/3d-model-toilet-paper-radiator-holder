@@ -1,0 +1,15 @@
+partdown 2
+part "Klopapierrolle" {
+  material "Tissue" (density: 0.00013 g/mm3)
+  color "#f7f4ee"
+  bought
+  designation ""
+  param d: length = 115 in 90..140 "Rollendurchmesser"
+  param core: length = 42 in 38..50 "Innendurchmesser der Hülse"
+  param width: length = 100 in 90..115 "Rollenbreite"
+  // Stand-in for a full roll
+  sketch plan on xy { outline = circle(d: d) - circle(d: core) }
+  paper = extrude(plan, width)
+  soft = fillet(edges(paper.top + paper.bottom, paper.side(outline.rim)), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

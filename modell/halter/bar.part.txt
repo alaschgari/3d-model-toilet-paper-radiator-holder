@@ -1,0 +1,13 @@
+partdown 2
+part "Heizkörperstab" {
+  material "1018 steel"
+  color "#eceae4"
+  bought
+  designation ""
+  param d: length = 22.3 in 16..32 "Stabdurchmesser"
+  param length: length = 260 in 100..600 "Gezeigte Länge"
+  // Stand-in for the radiator bar that is already there
+  sketch plan on xy { outline = circle(d: d) }
+  bar = extrude(plan, length)
+  frame middle = place(origin: [0, 0, length / 2 - 40], z: [0, 0, 1], x: [1, 0, 0])
+}

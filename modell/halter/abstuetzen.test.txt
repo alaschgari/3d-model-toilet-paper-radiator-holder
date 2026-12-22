@@ -1,0 +1,58 @@
+{
+ "title": "Aufstützen 3 kg",
+ "format": "2.123",
+ "target": 2,
+ "maxDeflection_mm": 6,
+ "body": "holder",
+ "dependsOn": [
+  "bars[1]"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dve30rz2166136261:3wjr9,x6cjd kfaoa amxcv 1.6 257000 22 40 0 -22",
+  "touchedWhenRun": [1,0,1],
+  "ranOn": "dve30rz2166136261z 2879182817 788222348 [0,0,1] 872470884 37"
+ },
+ "partBox": [
+  [0,-104.45,-58.3],
+  [138,15.79,16.45]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "am warmen Heizkörper",
+   "strength": 0.6,
+   "stiffness": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Oberer Stab",
+   "faces": [
+    "hook concave [1,0,0] from [0,-11.45,0] to [42,10.76,11.45] 0t7z-lpm3-144-@1l3t"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand außen",
+   "faces": [
+    "axle convex [1,0,0] from [28,-100.45,-26] to [130,-68.45,6] 0t7z-m3x4-314-3fro-@iy4j"
+   ],
+   "spot": [124.12,-84.45,5.98],
+   "newtons": [0,0,-29.41995],
+   "supports": false
+  },
+  {
+   "name": "Unterer Stab",
+   "faces": [
+    "clip concave [1,0,0] from [0,-11.3,-55.3] to [22,2.39,-32.7] 0t7z-vxs8-178-tmjw-hg98-@9lsm"
+   ],
+   "newtons": [0,-45.3633638,0],
+   "supports": true
+  }
+ ]
+}

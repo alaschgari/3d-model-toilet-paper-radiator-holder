@@ -1,0 +1,15 @@
+partdown 2
+assembly "Klopapierhalter für Heizkörperstäbe" {
+  // Measured on the radiator: center to center
+  param bar_d: length = 22.3 in 16..32 "Stabdurchmesser"
+  param pitch: length = 44 in 34..70 "Stababstand Mitte zu Mitte"
+
+  use holder = part("holder.part", bar_d: bar_d, pitch: pitch)
+  use bars = part("bar.part", copies: 2, d: bar_d)
+  use roll = part("roll.part")
+
+  joint upper = fixed(holder.upper_bar, bars[0].middle, same_way: true)
+  joint lower = fixed(holder.lower_bar, bars[1].middle, same_way: true)
+  // The core rests on top of the axle, so the roll hangs lower than the axle
+  joint turning = revolute(holder.roll_seat, roll.seat, same_way: true, offset_a: place(origin: [0, -4.9, 0], z: [0, 0, 1], x: [1, 0, 0]))
+}
