@@ -1,5 +1,7 @@
 # Klopapierhalter für Heizkörperstäbe
 
+**Deutsch** | [English](README.en.md)
+
 Ein 3D-gedruckter Klopapierhalter, der ohne Werkzeug an zwei waagerechte, runde Heizkörperstäbe passt. Der obere Haken trägt das Gewicht, der untere Clip soll das Wegkippen verhindern.
 
 ![Vorschau des Halters](ansicht/klopapierhalter-vorschau.png)
@@ -53,3 +55,7 @@ Bei schlechter Schichthaftung kann der Halter schon unter diesen Lasten brechen.
 ## Idee
 
 Angeregt vom [Radiator Towel Hook auf Printables](https://www.printables.com/model/148277-radiator-towel-hook-different-sizes-for-all-common). Dieses Modell wurde eigenständig konstruiert und enthält keine Dateien daraus.
+
+## Lizenz
+
+[Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de), vollständiger Text in [LICENSE](LICENSE). Sie gilt für alle Dateien in diesem Repo: Druckdateien, Modellquellen, 3D-Ansichten, Bilder und Texte. Du darfst sie nutzen, verändern und weitergeben, auch kommerziell. Nenne dabei **alaschgari** als Urheber, verlinke dieses Repo und die Lizenz und gib an, ob du etwas geändert hast.
