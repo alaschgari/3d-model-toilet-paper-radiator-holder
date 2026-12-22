@@ -1,0 +1,1 @@
+{"name": "Elegoo Centauri Carbon 2", "bed": [256, 256, 256]}

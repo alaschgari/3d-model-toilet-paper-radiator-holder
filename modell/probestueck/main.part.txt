@@ -1,0 +1,43 @@
+partdown 2
+part "Probestück" {
+  material "PETG"
+  color "#d9775f"
+  made by print(walls: 5, infill: 25)
+  or made by print(walls: 5, infill: 25), material "ASA" (density: 0.00107 g/mm3)
+
+  param bar_d: length = 22.3 in 16..32 "Stabdurchmesser"
+  // Measured on the radiator: center to center
+  param pitch: length = 44 in 34..70 "Stababstand Mitte zu Mitte"
+  param hook_w: length = 42 in 30..60 "Breite des oberen Hakens"
+  param clip_w: length = 22 in 15..30 "Breite des unteren Clips"
+  param hook_t: length = 5 in 4..7 "Wandstärke oberer Haken"
+  param clip_t: length = 3 in 2.4..4 "Wandstärke unterer Clip"
+  param hook_play: length = 0.3 in 0.1..0.6 "Spiel oberer Haken je Seite"
+  param clip_play: length = 0.15 in 0..0.4 "Spiel unterer Clip je Seite"
+
+  let hook_r = bar_d / 2 + hook_play
+  let clip_r = bar_d / 2 + clip_play
+  let back = -hook_r - hook_t
+
+  // Hooks over the upper bar and carries the load
+  sketch hook_plan on yz {
+    ring = circle(r: hook_r + hook_t)
+    spine = rect(hook_t, pitch, center: [back + hook_t / 2, -pitch / 2])
+    bar_room = circle(r: hook_r)
+    open_below = rect(60, 60, center: [30, 3 - 30]) + rect(hook_r + 1, 60, center: [(1 - hook_r) / 2, -30])
+    outline = round(ring + spine - bar_room - open_below, 1.4)
+  }
+  hook = extrude(hook_plan, clip_w)
+
+  // Snaps onto the lower bar and stops the holder from swinging out
+  sketch clip_plan on yz {
+    ring = circle(r: clip_r + clip_t, center: [0, -pitch])
+    pad = rect(hook_t + 3, 14, center: [back + (hook_t + 3) / 2, -pitch + 4])
+    bar_room = circle(r: clip_r, center: [0, -pitch])
+    mouth = rect(40, 60, center: [20 + clip_r * 0.34, -pitch])
+    outline = round(ring + pad - bar_room - mouth, 1.2)
+  }
+  clip = extrude(clip_plan, clip_w)
+
+  frame print_bed = place(hook.start, at: [back + 2, -20])
+}
